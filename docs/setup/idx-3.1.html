@@ -52,7 +52,7 @@
       Number.
       <br />
       <br />
-      Password: <code>idxsetup</code>
+      Password: <code>idxsetup</code> (this is only for the setup network)
       <br />
       <br />
       A window should open automatically. If not, visit
@@ -69,7 +69,14 @@
     <div class="step">
       <strong>3. Configure WiFi</strong>
       In the IDX WiFi Setup page, once the WiFi scanning has completed, select
-      your SSID from the list and enter your WiFi password. Click Connect.
+      your SSID from the list and enter your WiFi password. Tap Next.
+      <br />
+      <br />
+      Next, <b>choose a password for your IDX</b>.
+      Every IDX is protected by a password you choose. Use 6 to 64 characters;
+      <code>idxsetup</code> can't be used. The password is shown as you type
+      so you can check it. <b>Write it down</b>,
+      then tap Connect.
       <br />
       <br />
       The setup page will then show the device's local address, along with the
@@ -81,6 +88,13 @@
       <br />
       <br />
       Copy the address, then finish setup. IDX restarts onto your own network.
+      <br />
+      <br />
+      <span style="color: #bbb; font-size: 0.85rem">
+        <strong>Note:</strong> on an open network with no WiFi password, you go
+        straight to choosing your IDX password. If the WiFi connection fails
+        and you tap Try Again, the IDX password you chose is kept.
+      </span>
     </div>
 
     <div class="step">
@@ -97,10 +111,11 @@
       <br />
       Username: <code>idx</code>
       <br />
-      Password: <code>idxsetup</code>.
+      Password: the one you chose in step 3.
       <br />
       <br />
-      You can set your own password later under <code>ADVANCED</code>.
+      You can change it later under <code>ADVANCED</code>. If you forget it,
+      the only fix is a factory reset (see the Full Manual).
       <br />
       <br />
       <span style="color: #bbb; font-size: 0.85rem">
@@ -116,6 +131,10 @@
       <br />
       Select <code>MODE</code> to choose what data source IDX should use. Select
       <code>AMBIENCE</code> to adjust the lighting effect, including night mode.
+      <br />
+      <br />
+      Want Home Assistant or your own scripts to set the needle? Choose
+      <code>API</code> MODE. See the Full Manual for details.
     </div>
 
     <div class="step">

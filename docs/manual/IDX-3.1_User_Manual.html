@@ -15,7 +15,7 @@
     </a>
     <div class="manual-content">
 <h1 id="idx-3-1-user-manual">IDX-3.1 / User Manual</h1>
-<p><strong>Model:</strong> IDX-3.1<br><strong>Serial Number:</strong> IDX-3-1xx<br><strong>Firmware:</strong> 6.x<br><strong>Date:</strong> 2026-08-24</p>
+<p><strong>Model:</strong> IDX-3.1<br><strong>Serial Number:</strong> IDX-3-1xx<br><strong>Firmware:</strong> 6.4<br><strong>Date:</strong> 2026-11-25</p>
 <p><img src="../images/IDX-3%20Sanctuary%20Front%20Scale.jpg" alt="IDX"></p>
 <hr>
 <h2 id="01-the-concept">01 / THE CONCEPT</h2>
@@ -37,12 +37,39 @@
 <ol>
 <li><strong>Power On:</strong> Connect the USB-C cable. The device starts up and calibrates the needle (Cyan glow), then the LEDs <strong>flash deep blue for one second</strong> — This indicates Wifi is not yet configured. The needle begins walking.</li>
 <li><strong>Access Point:</strong> On your smartphone or laptop, connect to the WiFi network named <code>IDX-&lt;serial&gt;-setup</code> — for example <code>IDX-3-102-setup</code>. Check the rear of the unit for the Serial Number.</li>
-<li><strong>Password:</strong> <code>idxsetup</code>.</li>
+<li><strong>Password:</strong> <code>idxsetup</code>. This is only the setup network&#39;s password; it does not sign in to IDX.</li>
 <li><strong>Portal:</strong> A configuration page should open automatically. If not, navigate to <code>http://192.168.4.1</code>.</li>
-<li><strong>Credentials:</strong> Select your local WiFi and enter your password.</li>
-<li><strong>Address &amp; Login:</strong> The setup page shows the device&#39;s local address and its login details. <strong>Copy this address</strong> for step 05.</li>
-<li><strong>Finish:</strong> The device restarts onto your network.</li>
+<li><strong>Your WiFi:</strong> Select your local WiFi, enter its password and tap <strong>Next</strong>. On an open network with no password, you go straight to the next step.</li>
+<li><strong>Choose a Password:</strong> Choose a password for IDX itself and tap <strong>Connect</strong>. Every IDX is protected by a password you choose. It is shown as you type so you can check it. <strong>Write it down</strong>: it is the only way to sign in, and a forgotten password can only be fixed with a factory reset.</li>
+<li><strong>Address &amp; Login:</strong> The setup page shows the device&#39;s local address and its login details: user <code>idx</code> and the password you just chose. <strong>Copy this address</strong> for step 05.</li>
+<li><strong>Finish:</strong> Tap <strong>Finish Setup</strong>. The device restarts onto your network.</li>
 </ol>
+<h3 id="choosing-a-password">CHOOSING A PASSWORD</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Rule</th>
+<th align="left">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Length</td>
+<td align="left">6 to 64 characters</td>
+</tr>
+<tr>
+<td align="left">Not allowed</td>
+<td align="left"><code>idxsetup</code> (it is printed on every unit, so protects nothing)</td>
+</tr>
+<tr>
+<td align="left">Spaces</td>
+<td align="left">Allowed, including at the start or end, and kept exactly</td>
+</tr>
+</tbody></table>
+<p>If the setup page says <em>&quot;Use at least 6 characters&quot;</em>, the password is too short. If it says <em>&quot;That password can&#39;t be used&quot;</em>, you typed <code>idxsetup</code>. If it says <em>&quot;Could not save the password&quot;</em>, try again; if it repeats, contact support.</p>
+<p>The password is saved before IDX tries your WiFi. If the WiFi password was wrong and you tap <strong>Try Again</strong>, you won&#39;t be asked for the IDX password again; the one you chose is kept.</p>
+<h3 id="returning-to-setup-later">RETURNING TO SETUP LATER</h3>
+<p>The setup network can reopen on a device that already has a password, for example after a WiFi reset from ADVANCED, or if your router was down when IDX started. In that case setup does <strong>not</strong> ask for a password, and your existing one is kept. Anyone near the device can join the setup network, so it can&#39;t be used to change your password.</p>
+<p>After a factory reset the password is erased, so setup asks you to choose one again.</p>
 <h3 id="the-5-minute-window">THE 5-MINUTE WINDOW</h3>
 <p>The Wifi Setup Access Point closes after 5 minutes if unused, as a security precaution.</p>
 <p>To reopen it, power-cycle the device.</p>
@@ -50,7 +77,7 @@
 <h2 id="04-initialisation">04 / INITIALISATION</h2>
 <p>At power-up, IDX will cycle through several phases indicated by color:</p>
 <ul>
-<li><strong>WHITE (5s):</strong> Device starting. Reset mode. Unplug and replug repeatedly to Factory Reset.</li>
+<li><strong>WHITE (5s):</strong> Device starting. See section 09 for how to factory reset.</li>
 <li><strong>MAGENTA:</strong> Factory reset has been triggered, the device will now reboot.</li>
 <li><strong>LIGHT BLUE / CYAN:</strong> Motor zeroing. The needle sweeps its full range; A gentle buzzing is normal.</li>
 <li><strong>DEEP BLUE FLASH (1s):</strong> Only shown if Wifi has not yet been configured.</li>
@@ -75,7 +102,7 @@
 <p><strong>Note:</strong> If the page doesn&#39;t load, refresh the browser or try again in a few seconds. IDX has a low power processor which can take a few tries to wake up.</p>
 </blockquote>
 <h3 id="signing-in">SIGNING IN</h3>
-<p>The web interface requires a login.</p>
+<p>Every IDX is protected by a password you choose. There is no shared default login.</p>
 <table>
 <thead>
 <tr>
@@ -89,21 +116,30 @@
 </tr>
 <tr>
 <td align="left"><strong>Password</strong></td>
-<td align="left"><code>idxsetup</code></td>
+<td align="left">The one you chose during WiFi setup</td>
 </tr>
 </tbody></table>
-<p>You can set your own password under <strong>ADVANCED</strong> (6 to 64 characters). The current password is shown on that page. If you forget it, a factory reset returns the device&#39;s password to <code>idxsetup</code>.</p>
+<p>The same login covers firmware updates.</p>
+<p>You can change the password under <strong>ADVANCED → DEVICE PASSWORD</strong>. IDX never displays your password, so keep your own copy. If you forget it, the only fix is a factory reset (section 09), which also erases your WiFi details and all settings.</p>
 <p>Spaces are stored exactly as typed, so a password ending in a space needs that space to sign in.</p>
-<p><strong>What the login protects.</strong> The default password is the same on every device and is printed here, so treat it as public. It stops casual and accidental access, but it is not protection from someone who knows the product. If IDX shares a network with people you don&#39;t know, set your own password.</p>
 <p><strong>Repeated wrong passwords lock the interface.</strong> Five incorrect passwords in a row lock sign-in for 30 seconds, after which it unlocks on its own — there is nothing to reset. The lock applies to the device rather than to your browser, so if someone else on the network is guessing, you wait alongside them. The gauge keeps running its MODE throughout; only the web interface is affected.</p>
+<h3 id="updating-from-earlier-firmware">UPDATING FROM EARLIER FIRMWARE</h3>
+<p>Devices set up on firmware older than 6.3 signed in with <code>idx</code> / <code>idxsetup</code>. If you never set your own password, then after updating:</p>
+<ul>
+<li><code>idx</code> / <code>idxsetup</code> still signs in, but <strong>every page goes to DEVICE PASSWORD</strong> until you choose one.</li>
+<li>Firmware updates are locked until you choose one.</li>
+</ul>
+<p><strong>Open IDX in your browser and choose a password straight away.</strong> Until you do, someone else on your network could choose one first and lock you out. If that happens, a factory reset fixes it. If you&#39;d rather not take that chance, factory reset after updating and run WiFi setup again.</p>
+<p>If you had already set your own password under ADVANCED, nothing changes and you keep it.</p>
 <h3 id="api-keys-amp-tokens">API KEYS &amp; TOKENS</h3>
-<p>Keys and tokens (CoinMarketCap, Finnhub, Home Assistant) are never sent back to your browser once saved. The field reads <em>&quot;Saved — leave blank to keep&quot;</em> instead of showing the value.</p>
+<p>Keys and tokens for other services (CoinMarketCap, Finnhub, Home Assistant) are never sent back to your browser once saved. The field reads <em>&quot;Saved — leave blank to keep&quot;</em> instead of showing the value.</p>
 <ul>
 <li><strong>Leave the field blank to keep the stored key.</strong> You do not need to re-enter it to change other settings on the page.</li>
 <li><strong>A stored key cannot be viewed again.</strong> Keep your own copy.</li>
 <li><strong>A stored key cannot be cleared from the interface, only replaced.</strong> A factory reset is the only way to remove one.</li>
 <li><strong>Paste freely.</strong> Spaces and line breaks around a saved value are removed. A Home Assistant token copied from the Home Assistant interface often carries a trailing newline; it will work as pasted.</li>
 </ul>
+<p>The <strong>API token</strong> used by API MODE (section 06) is different: IDX generates it, and you can show and copy it at any time from the MODE page.</p>
 <hr>
 <h2 id="06-mode">06 / MODE</h2>
 <p>Choose what data source IDX references.</p>
@@ -133,6 +169,13 @@
 <td align="left">50</td>
 <td align="left">100</td>
 <td align="left">Absolute sentiment index (0 = extreme fear, 100 = extreme greed).</td>
+</tr>
+<tr>
+<td align="left">API</td>
+<td align="left">0</td>
+<td align="left">50</td>
+<td align="left">100</td>
+<td align="left">Set by your own scripts or Home Assistant. Decimals allowed. See API MODE below.</td>
 </tr>
 <tr>
 <td align="left">CMC Crypto Tracker</td>
@@ -242,6 +285,49 @@
 <td align="left">5 to 20 seconds</td>
 </tr>
 </tbody></table>
+<h3 id="api-mode">API MODE</h3>
+<p>In API MODE, IDX fetches nothing itself. The needle shows the last number sent to it, from 0 to 100, and stays there until the next one arrives. Decimals are fine (42.5).</p>
+<p>Use it when you have Home Assistant, Node-RED, a cron job or your own code, and want the dial to show something IDX has no built-in MODE for.</p>
+<blockquote>
+<p><strong>API or Home Assistant MODE?</strong> Home Assistant MODE has IDX <em>fetch</em> an entity&#39;s state from Home Assistant. API MODE waits for something to <em>send</em> it a value, from Home Assistant or anywhere else.</p>
+</blockquote>
+<p><strong>Setting it up</strong></p>
+<ol>
+<li>Open <strong>MODE</strong> and choose <strong>API</strong>.</li>
+<li>The page shows an <strong>API Token</strong> with <strong>Show</strong> and <strong>Copy</strong> buttons. Copy it.</li>
+<li>Use the token in the requests below. The MODE page shows ready-made examples using your IDX&#39;s address; replace <code>&lt;token&gt;</code> in them with the copied token.</li>
+</ol>
+<p><strong>Sending a value</strong></p>
+<pre><code>curl -H &quot;Authorization: Bearer &lt;token&gt;&quot; -d value=42.5 http://&lt;ip&gt;/api/value
+</code></pre>
+<p>Note the <code>value=</code>. A bare <code>-d 42.5</code> is refused, with a reply saying what to send instead. JSON works too: <code>{&quot;value&quot;: 42.5}</code>. The value may also be a quoted number (<code>{&quot;value&quot;: &quot;42.5&quot;}</code>), which is what Home Assistant templates produce.</p>
+<p><strong>Home Assistant</strong></p>
+<pre><code class="language-yaml">rest_command:
+  idx_needle:
+    url: &quot;http://&lt;ip&gt;/api/value&quot;
+    method: POST
+    headers:
+      Authorization: &quot;Bearer &lt;token&gt;&quot;
+    content_type: &quot;application/json&quot;
+    payload: &#39;{&quot;value&quot;: {{ value }}}&#39;
+</code></pre>
+<p><strong>Good to know</strong></p>
+<ul>
+<li><strong>After a restart the needle doesn&#39;t move until a new value arrives.</strong> IDX doesn&#39;t remember the last value across a power cycle, so have your automation resend periodically, or when Home Assistant starts.</li>
+<li><strong>Changing other settings</strong> (time zone, pointer calibration) keeps the current value.</li>
+<li><strong>Values outside 0–100 are refused, not clamped.</strong> If the needle isn&#39;t moving, check the reply; it says why.</li>
+<li><strong>Sending a value while IDX is in another MODE is refused</strong>, because that MODE would overwrite it within seconds.</li>
+<li>You can also <strong>read</strong> the current value, in any MODE. See section 11.</li>
+</ul>
+<p><strong>The API token</strong></p>
+<ul>
+<li>Every IDX generates its own random token. You never have to make one up.</li>
+<li>It can only read and set the needle. It can&#39;t change settings, WiFi, the password or the firmware, so it is safe to put in Home Assistant.</li>
+<li><strong>New Token</strong> on the MODE page replaces it. Anything still using the old token stops working straight away.</li>
+<li>A factory reset also produces a new token.</li>
+<li>Your device password also works in place of the token, but use the token: it can&#39;t change anything else.</li>
+</ul>
+<p>Traffic is plain HTTP on your home network, as with the rest of the IDX web interface.</p>
 <h3 id="reading-the-dial">READING THE DIAL</h3>
 <p>The rotation of the pointer is defined by a <code>position</code> value between 0 (MIN) and 1 (MAX).</p>
 <ul>
@@ -268,7 +354,7 @@
 <tbody><tr>
 <td align="left">Percentage</td>
 <td align="left">0 – 100%</td>
-<td align="left">HN Hotness, Home Assistant, generic 0-100 sources</td>
+<td align="left">HN Hotness, Home Assistant, API, generic 0-100</td>
 </tr>
 <tr>
 <td align="left">Relative %</td>
@@ -384,10 +470,10 @@
 <h2 id="09-advanced-amp-troubleshooting">09 / ADVANCED &amp; TROUBLESHOOTING</h2>
 <ul>
 <li><strong>Pointer Calibration:</strong> If misaligned, set Mode to &quot;Off&quot; and tweak by +/- 10° until pointing at 12 o&#39;clock position.</li>
-<li><strong>Password:</strong> Set your own web interface password (6 to 64 characters). The current password is shown on this page. If forgotten, perform a factory reset to return to <code>idxsetup</code>.</li>
+<li><strong>Device Password:</strong> Change your password. The rules are the same as in setup (6 to 64 characters, not <code>idxsetup</code>). Your browser will ask you to sign in again afterwards. IDX never displays your password; if forgotten, the only fix is a factory reset.</li>
 <li><strong>Timezone:</strong> Adjust to ensure Night Mode operates correctly.</li>
-<li><strong>OTA Updates:</strong> Firmware can be updated via the Advanced page (ElegantOTA); the same login applies. Updates are <strong>not</strong> possible over the setup network — use WiFi or USB.</li>
-<li><strong>Router Down at Boot:</strong> IDX retries its saved WiFi every 60 seconds and restarts itself onto the network once it returns. No action needed.</li>
+<li><strong>OTA Updates:</strong> Firmware can be updated via the Advanced page (ElegantOTA); the same login applies, and a changed password takes effect immediately, with no restart. Updates are <strong>not</strong> possible over the setup network — use WiFi or USB.</li>
+<li><strong>Router Down at Boot:</strong> IDX retries its saved WiFi every 60 seconds and restarts itself onto the network once it returns. No action needed. If the setup network opens in the meantime, your password is kept and setup won&#39;t ask for a new one.</li>
 </ul>
 <h3 id="factory-reset">FACTORY RESET</h3>
 <p>A factory reset returns IDX to the state it shipped in.</p>
@@ -404,12 +490,16 @@
 <td align="left">Erased — the setup network reopens</td>
 </tr>
 <tr>
-<td align="left">Web interface password</td>
-<td align="left">Back to <code>idxsetup</code></td>
+<td align="left">Device password</td>
+<td align="left">Erased — you choose a new one during setup</td>
 </tr>
 <tr>
 <td align="left">API keys and tokens</td>
 <td align="left">Erased</td>
+</tr>
+<tr>
+<td align="left">API MODE token</td>
+<td align="left">Replaced with a new one</td>
 </tr>
 <tr>
 <td align="left">MODE</td>
@@ -423,23 +513,27 @@
 <p><strong>How to do it</strong></p>
 <p>No tools required — the reset is triggered by power alone.</p>
 <ol>
-<li>Watch the LEDs as the device starts. The first five seconds of every boot are the <strong>WHITE</strong> phase — this is the reset window.</li>
-<li>Unplug the USB-C cable while the LEDs are still white.</li>
-<li>Plug it back in, wait for white, and unplug again.</li>
-<li>Repeat until the LEDs glow <strong>MAGENTA</strong>, which confirms the reset has been triggered. This normally takes three power cycles.</li>
-<li>Leave the device powered. It reboots, zeroes the needle (cyan), flashes deep blue and returns to <strong>Display / Glacial</strong> with the setup network open.</li>
+<li>Plug in the USB-C cable, then unplug it again within two seconds.</li>
+<li>Do this three times in total, keeping the device powered for under two seconds each time.</li>
+<li>Plug it back in and leave it powered. The LEDs glow <strong>MAGENTA</strong> to confirm the reset, then the device reboots, zeroes the needle (cyan), flashes deep blue and returns to <strong>Display / Glacial</strong> with the setup network open.</li>
 </ol>
-<p>If you miss the white phase, let the device finish booting and start again. Follow section 03 to put IDX back on your WiFi.</p>
+<p>If you don&#39;t see magenta, let the device finish booting and start again. Follow section 03 to put IDX back on your WiFi and choose a new password.</p>
 <h3 id="common-questions">COMMON QUESTIONS</h3>
 <ul>
 <li><strong>&quot;I can&#39;t find the setup network.&quot;</strong> It closes 5 minutes after it was last used. Power-cycle the device to reopen it.</li>
-<li><strong>&quot;It&#39;s asking for a password.&quot;</strong> <code>idx</code> / <code>idxsetup</code>, or whatever you set under ADVANCED.</li>
-<li><strong>&quot;I&#39;ve forgotten my password.&quot;</strong> Perform a factory reset. The password returns to <code>idxsetup</code>.</li>
+<li><strong>&quot;It&#39;s asking for a password.&quot;</strong> User <code>idx</code> and the password you chose during setup.</li>
+<li><strong>&quot;I&#39;ve forgotten my password.&quot;</strong> Perform a factory reset: power it on and off three times, keeping it powered for under two seconds each time. This erases the password, WiFi details and all settings.</li>
+<li><strong>&quot;Setup won&#39;t let me continue.&quot;</strong> Choose a device password of at least 6 characters that isn&#39;t <code>idxsetup</code>.</li>
+<li><strong>&quot;Can I use <code>idxsetup</code> as my password?&quot;</strong> No. It&#39;s printed on every unit, so it would protect nothing.</li>
+<li><strong>&quot;I updated and now every page goes to Device Password.&quot;</strong> Choose a password. Your device didn&#39;t have one of its own yet (see <em>Updating from earlier firmware</em> in section 05).</li>
 <li><strong>&quot;It says too many failed sign-in attempts.&quot;</strong> Five wrong passwords in a row lock sign-in for 30 seconds. Wait, then try again.</li>
 <li><strong>&quot;A page said the device could not save my settings.&quot;</strong> That is a genuine storage fault, not a cosmetic one. Nothing was changed and the previous setting — including your existing password — is still in use. Power-cycle the device and try again; if it repeats, contact support.</li>
 <li><strong>&quot;Why can&#39;t I see my API key?&quot;</strong> It is stored but never shown again. Leave the field blank to keep it, or type a new one to replace it.</li>
 <li><strong>&quot;The needle is moving on its own.&quot;</strong> That is Display MODE, the default before setup. Choose another MODE once the device is on WiFi.</li>
 <li><strong>&quot;Can I update the firmware before setting up WiFi?&quot;</strong> No. Use WiFi or USB.</li>
+<li><strong>&quot;The needle isn&#39;t moving in API MODE.&quot;</strong> Check the reply to your request; it says why. Values must be 0 to 100. After a restart the needle waits for a new value.</li>
+<li><strong>&quot;My automation gets error 401.&quot;</strong> The token is wrong or missing, or it was replaced with <strong>New Token</strong>. Copy the current one from the MODE page.</li>
+<li><strong>&quot;My automation gets error 409.&quot;</strong> IDX isn&#39;t in API MODE. Choose API under MODE.</li>
 </ul>
 <hr>
 <h2 id="10-care-amp-maintenance">10 / CARE &amp; MAINTENANCE</h2>
@@ -496,6 +590,48 @@
 <td align="left">Button</td>
 <td align="left">Reset</td>
 <td align="left">GPIO 09</td>
+</tr>
+</tbody></table>
+<h3 id="api-reference">API REFERENCE</h3>
+<p>All requests need the header <code>Authorization: Bearer &lt;token&gt;</code>, using the token from API MODE (section 06).</p>
+<table>
+<thead>
+<tr>
+<th align="left">Request</th>
+<th align="left">Body</th>
+<th align="left">Works in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>POST /api/value</code></td>
+<td align="left"><code>value=42.5</code>, or JSON <code>{&quot;value&quot;: 42.5}</code></td>
+<td align="left">API MODE</td>
+</tr>
+<tr>
+<td align="left"><code>GET /api/value</code></td>
+<td align="left">—</td>
+<td align="left">Every MODE</td>
+</tr>
+</tbody></table>
+<p><code>GET</code> returns <code>{&quot;value&quot;: 42.5, &quot;mode&quot;: &quot;api&quot;}</code>, so an automation can read what any MODE is showing. <code>value</code> is <code>null</code> just after a restart or a MODE change, before the first reading.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Status</th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">400</td>
+<td align="left">Not a number, or outside 0–100</td>
+</tr>
+<tr>
+<td align="left">401</td>
+<td align="left">Wrong or missing token</td>
+</tr>
+<tr>
+<td align="left">409</td>
+<td align="left">IDX is not in API MODE (<code>POST</code> only)</td>
 </tr>
 </tbody></table>
 <h3 id="esphome">ESPHOME</h3>

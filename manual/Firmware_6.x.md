@@ -1,5 +1,7 @@
 # IDX Firmware 6.0.0 — Documentation Handoff
 
+> **Note:** Part 3 (Signing in) is superseded by `DOCS_HANDOFF_6.3.0.md`. A forgotten password can no longer be read from the serial log.
+
 Everything user-facing that changed in this release, for whoever is updating the
 documentation. Internal refactors are listed at the end only so you know to ignore them.
 

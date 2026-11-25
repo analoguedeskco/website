@@ -2,8 +2,8 @@
 
 **Model:** IDX-3.1  
 **Serial Number:** IDX-3-1xx  
-**Firmware:** 6.x  
-**Date:** 2026-08-24
+**Firmware:** 6.4  
+**Date:** 2026-11-25
 
 ![IDX](../images/IDX-3%20Sanctuary%20Front%20Scale.jpg)
 
@@ -36,11 +36,30 @@ A new device runs a standalone **Display** MODE, designed for use on a Store she
 
 1. **Power On:** Connect the USB-C cable. The device starts up and calibrates the needle (Cyan glow), then the LEDs **flash deep blue for one second** — This indicates Wifi is not yet configured. The needle begins walking.
 2. **Access Point:** On your smartphone or laptop, connect to the WiFi network named `IDX-<serial>-setup` — for example `IDX-3-102-setup`. Check the rear of the unit for the Serial Number.
-3. **Password:** `idxsetup`.
+3. **Password:** `idxsetup`. This is only the setup network's password; it does not sign in to IDX.
 4. **Portal:** A configuration page should open automatically. If not, navigate to `http://192.168.4.1`.
-5. **Credentials:** Select your local WiFi and enter your password.
-6. **Address & Login:** The setup page shows the device's local address and its login details. **Copy this address** for step 05.
-7. **Finish:** The device restarts onto your network.
+5. **Your WiFi:** Select your local WiFi, enter its password and tap **Next**. On an open network with no password, you go straight to the next step.
+6. **Choose a Password:** Choose a password for IDX itself and tap **Connect**. Every IDX is protected by a password you choose. It is shown as you type so you can check it. **Write it down**: it is the only way to sign in, and a forgotten password can only be fixed with a factory reset.
+7. **Address & Login:** The setup page shows the device's local address and its login details: user `idx` and the password you just chose. **Copy this address** for step 05.
+8. **Finish:** Tap **Finish Setup**. The device restarts onto your network.
+
+### CHOOSING A PASSWORD
+
+| Rule        | Value                                                        |
+| :---------- | :----------------------------------------------------------- |
+| Length      | 6 to 64 characters                                           |
+| Not allowed | `idxsetup` (it is printed on every unit, so protects nothing) |
+| Spaces      | Allowed, including at the start or end, and kept exactly     |
+
+If the setup page says _"Use at least 6 characters"_, the password is too short. If it says _"That password can't be used"_, you typed `idxsetup`. If it says _"Could not save the password"_, try again; if it repeats, contact support.
+
+The password is saved before IDX tries your WiFi. If the WiFi password was wrong and you tap **Try Again**, you won't be asked for the IDX password again; the one you chose is kept.
+
+### RETURNING TO SETUP LATER
+
+The setup network can reopen on a device that already has a password, for example after a WiFi reset from ADVANCED, or if your router was down when IDX started. In that case setup does **not** ask for a password, and your existing one is kept. Anyone near the device can join the setup network, so it can't be used to change your password.
+
+After a factory reset the password is erased, so setup asks you to choose one again.
 
 ### THE 5-MINUTE WINDOW
 
@@ -54,7 +73,7 @@ To reopen it, power-cycle the device.
 
 At power-up, IDX will cycle through several phases indicated by color:
 
-- **WHITE (5s):** Device starting. Reset mode. Unplug and replug repeatedly to Factory Reset.
+- **WHITE (5s):** Device starting. See section 09 for how to factory reset.
 - **MAGENTA:** Factory reset has been triggered, the device will now reboot.
 - **LIGHT BLUE / CYAN:** Motor zeroing. The needle sweeps its full range; A gentle buzzing is normal.
 - **DEEP BLUE FLASH (1s):** Only shown if Wifi has not yet been configured.
@@ -79,29 +98,42 @@ Access the internal dashboard via your web browser to customize your device.
 
 ### SIGNING IN
 
-The web interface requires a login.
+Every IDX is protected by a password you choose. There is no shared default login.
 
-|              | Value          |
-| :----------- | :------------- |
-| **Username** | `idx` (always) |
-| **Password** | `idxsetup`     |
+|              | Value                                  |
+| :----------- | :------------------------------------- |
+| **Username** | `idx` (always)                         |
+| **Password** | The one you chose during WiFi setup    |
 
-You can set your own password under **ADVANCED** (6 to 64 characters). The current password is shown on that page. If you forget it, a factory reset returns the device's password to `idxsetup`.
+The same login covers firmware updates.
+
+You can change the password under **ADVANCED → DEVICE PASSWORD**. IDX never displays your password, so keep your own copy. If you forget it, the only fix is a factory reset (section 09), which also erases your WiFi details and all settings.
 
 Spaces are stored exactly as typed, so a password ending in a space needs that space to sign in.
 
-**What the login protects.** The default password is the same on every device and is printed here, so treat it as public. It stops casual and accidental access, but it is not protection from someone who knows the product. If IDX shares a network with people you don't know, set your own password.
-
 **Repeated wrong passwords lock the interface.** Five incorrect passwords in a row lock sign-in for 30 seconds, after which it unlocks on its own — there is nothing to reset. The lock applies to the device rather than to your browser, so if someone else on the network is guessing, you wait alongside them. The gauge keeps running its MODE throughout; only the web interface is affected.
+
+### UPDATING FROM EARLIER FIRMWARE
+
+Devices set up on firmware older than 6.3 signed in with `idx` / `idxsetup`. If you never set your own password, then after updating:
+
+- `idx` / `idxsetup` still signs in, but **every page goes to DEVICE PASSWORD** until you choose one.
+- Firmware updates are locked until you choose one.
+
+**Open IDX in your browser and choose a password straight away.** Until you do, someone else on your network could choose one first and lock you out. If that happens, a factory reset fixes it. If you'd rather not take that chance, factory reset after updating and run WiFi setup again.
+
+If you had already set your own password under ADVANCED, nothing changes and you keep it.
 
 ### API KEYS & TOKENS
 
-Keys and tokens (CoinMarketCap, Finnhub, Home Assistant) are never sent back to your browser once saved. The field reads _"Saved — leave blank to keep"_ instead of showing the value.
+Keys and tokens for other services (CoinMarketCap, Finnhub, Home Assistant) are never sent back to your browser once saved. The field reads _"Saved — leave blank to keep"_ instead of showing the value.
 
 - **Leave the field blank to keep the stored key.** You do not need to re-enter it to change other settings on the page.
 - **A stored key cannot be viewed again.** Keep your own copy.
 - **A stored key cannot be cleared from the interface, only replaced.** A factory reset is the only way to remove one.
 - **Paste freely.** Spaces and line breaks around a saved value are removed. A Home Assistant token copied from the Home Assistant interface often carries a trailing newline; it will work as pasted.
+
+The **API token** used by API MODE (section 06) is different: IDX generates it, and you can show and copy it at any time from the MODE page.
 
 ---
 
@@ -119,6 +151,7 @@ Each MODE provides a mapping from its value to a 0-1 range, which defines the po
 | :------------------------ | :-------- | :-------- | :-------- | :--------------------------------------------------------------------------------------------------------------------------------- |
 | Air Quality Index         | 0         | 50        | 100       | Absolute AQI scale, based on your city location.                                                                                   |
 | Alt.me Fear & Greed Index | 0         | 50        | 100       | Absolute sentiment index (0 = extreme fear, 100 = extreme greed).                                                                  |
+| API                       | 0         | 50        | 100       | Set by your own scripts or Home Assistant. Decimals allowed. See API MODE below.                                                   |
 | CMC Crypto Tracker        | -5%       | 0%        | +5%       | Relative 24h price change; centre is no change. CMC API key required.                                                              |
 | CMC Fear & Greed Index    | 0         | 50        | 100       | Absolute sentiment index. CMC API key required.                                                                                    |
 | Display                   | —         | —         | —         | **Default.** Autonomous needle walk; no data source, no configuration, no internet. Works with any face insert.                    |
@@ -149,6 +182,59 @@ There is nothing to configure. Display works with any AMBIENCE — **Sentiment**
 | Chance of pausing mid-journey         | 15% per move                 |
 | Pause on arrival                      | 5 to 20 seconds              |
 
+### API MODE
+
+In API MODE, IDX fetches nothing itself. The needle shows the last number sent to it, from 0 to 100, and stays there until the next one arrives. Decimals are fine (42.5).
+
+Use it when you have Home Assistant, Node-RED, a cron job or your own code, and want the dial to show something IDX has no built-in MODE for.
+
+> **API or Home Assistant MODE?** Home Assistant MODE has IDX _fetch_ an entity's state from Home Assistant. API MODE waits for something to _send_ it a value, from Home Assistant or anywhere else.
+
+**Setting it up**
+
+1. Open **MODE** and choose **API**.
+2. The page shows an **API Token** with **Show** and **Copy** buttons. Copy it.
+3. Use the token in the requests below. The MODE page shows ready-made examples using your IDX's address; replace `<token>` in them with the copied token.
+
+**Sending a value**
+
+```
+curl -H "Authorization: Bearer <token>" -d value=42.5 http://<ip>/api/value
+```
+
+Note the `value=`. A bare `-d 42.5` is refused, with a reply saying what to send instead. JSON works too: `{"value": 42.5}`. The value may also be a quoted number (`{"value": "42.5"}`), which is what Home Assistant templates produce.
+
+**Home Assistant**
+
+```yaml
+rest_command:
+  idx_needle:
+    url: "http://<ip>/api/value"
+    method: POST
+    headers:
+      Authorization: "Bearer <token>"
+    content_type: "application/json"
+    payload: '{"value": {{ value }}}'
+```
+
+**Good to know**
+
+- **After a restart the needle doesn't move until a new value arrives.** IDX doesn't remember the last value across a power cycle, so have your automation resend periodically, or when Home Assistant starts.
+- **Changing other settings** (time zone, pointer calibration) keeps the current value.
+- **Values outside 0–100 are refused, not clamped.** If the needle isn't moving, check the reply; it says why.
+- **Sending a value while IDX is in another MODE is refused**, because that MODE would overwrite it within seconds.
+- You can also **read** the current value, in any MODE. See section 11.
+
+**The API token**
+
+- Every IDX generates its own random token. You never have to make one up.
+- It can only read and set the needle. It can't change settings, WiFi, the password or the firmware, so it is safe to put in Home Assistant.
+- **New Token** on the MODE page replaces it. Anything still using the old token stops working straight away.
+- A factory reset also produces a new token.
+- Your device password also works in place of the token, but use the token: it can't change anything else.
+
+Traffic is plain HTTP on your home network, as with the rest of the IDX web interface.
+
 ### READING THE DIAL
 
 The rotation of the pointer is defined by a `position` value between 0 (MIN) and 1 (MAX).
@@ -175,7 +261,7 @@ Pre-cut face inserts are provided, which might include things like:
 
 | Face insert       | Scale              | Suits                                             |
 | :---------------- | :----------------- | :------------------------------------------------ |
-| Percentage        | 0 – 100%           | HN Hotness, Home Assistant, generic 0-100 sources |
+| Percentage        | 0 – 100%           | HN Hotness, Home Assistant, API, generic 0-100    |
 | Relative %        | -5% – +5%          | Stock / Crypto Tracker                            |
 | Percentage (fine) | 0 – 100% (20-step) | Home Assistant, generic 0-100 sources             |
 | 12-Hour Clock     | 0 – 12 HOUR        | Clock (12h)                                       |
@@ -244,10 +330,10 @@ We recommend long **CYCLE DURATIONS** (e.g., 600 seconds) for maximum calm. A ne
 ## 09 / ADVANCED & TROUBLESHOOTING
 
 - **Pointer Calibration:** If misaligned, set Mode to "Off" and tweak by +/- 10° until pointing at 12 o'clock position.
-- **Password:** Set your own web interface password (6 to 64 characters). The current password is shown on this page. If forgotten, perform a factory reset to return to `idxsetup`.
+- **Device Password:** Change your password. The rules are the same as in setup (6 to 64 characters, not `idxsetup`). Your browser will ask you to sign in again afterwards. IDX never displays your password; if forgotten, the only fix is a factory reset.
 - **Timezone:** Adjust to ensure Night Mode operates correctly.
-- **OTA Updates:** Firmware can be updated via the Advanced page (ElegantOTA); the same login applies. Updates are **not** possible over the setup network — use WiFi or USB.
-- **Router Down at Boot:** IDX retries its saved WiFi every 60 seconds and restarts itself onto the network once it returns. No action needed.
+- **OTA Updates:** Firmware can be updated via the Advanced page (ElegantOTA); the same login applies, and a changed password takes effect immediately, with no restart. Updates are **not** possible over the setup network — use WiFi or USB.
+- **Router Down at Boot:** IDX retries its saved WiFi every 60 seconds and restarts itself onto the network once it returns. No action needed. If the setup network opens in the meantime, your password is kept and setup won't ask for a new one.
 
 ### FACTORY RESET
 
@@ -255,36 +341,41 @@ A factory reset returns IDX to the state it shipped in.
 
 **What it clears**
 
-| Setting                   | After reset                        |
-| :------------------------ | :--------------------------------- |
-| WiFi network and password | Erased — the setup network reopens |
-| Web interface password    | Back to `idxsetup`                 |
-| API keys and tokens       | Erased                             |
-| MODE                      | Display                            |
-| AMBIENCE                  | Glacial                            |
+| Setting                   | After reset                                  |
+| :------------------------ | :------------------------------------------- |
+| WiFi network and password | Erased — the setup network reopens           |
+| Device password           | Erased — you choose a new one during setup   |
+| API keys and tokens       | Erased                                       |
+| API MODE token            | Replaced with a new one                      |
+| MODE                      | Display                                      |
+| AMBIENCE                  | Glacial                                      |
 
 **How to do it**
 
 No tools required — the reset is triggered by power alone.
 
-1. Watch the LEDs as the device starts. The first five seconds of every boot are the **WHITE** phase — this is the reset window.
-2. Unplug the USB-C cable while the LEDs are still white.
-3. Plug it back in, wait for white, and unplug again.
-4. Repeat until the LEDs glow **MAGENTA**, which confirms the reset has been triggered. This normally takes three power cycles.
-5. Leave the device powered. It reboots, zeroes the needle (cyan), flashes deep blue and returns to **Display / Glacial** with the setup network open.
+1. Plug in the USB-C cable, then unplug it again within two seconds.
+2. Do this three times in total, keeping the device powered for under two seconds each time.
+3. Plug it back in and leave it powered. The LEDs glow **MAGENTA** to confirm the reset, then the device reboots, zeroes the needle (cyan), flashes deep blue and returns to **Display / Glacial** with the setup network open.
 
-If you miss the white phase, let the device finish booting and start again. Follow section 03 to put IDX back on your WiFi.
+If you don't see magenta, let the device finish booting and start again. Follow section 03 to put IDX back on your WiFi and choose a new password.
 
 ### COMMON QUESTIONS
 
 - **"I can't find the setup network."** It closes 5 minutes after it was last used. Power-cycle the device to reopen it.
-- **"It's asking for a password."** `idx` / `idxsetup`, or whatever you set under ADVANCED.
-- **"I've forgotten my password."** Perform a factory reset. The password returns to `idxsetup`.
+- **"It's asking for a password."** User `idx` and the password you chose during setup.
+- **"I've forgotten my password."** Perform a factory reset: power it on and off three times, keeping it powered for under two seconds each time. This erases the password, WiFi details and all settings.
+- **"Setup won't let me continue."** Choose a device password of at least 6 characters that isn't `idxsetup`.
+- **"Can I use `idxsetup` as my password?"** No. It's printed on every unit, so it would protect nothing.
+- **"I updated and now every page goes to Device Password."** Choose a password. Your device didn't have one of its own yet (see _Updating from earlier firmware_ in section 05).
 - **"It says too many failed sign-in attempts."** Five wrong passwords in a row lock sign-in for 30 seconds. Wait, then try again.
 - **"A page said the device could not save my settings."** That is a genuine storage fault, not a cosmetic one. Nothing was changed and the previous setting — including your existing password — is still in use. Power-cycle the device and try again; if it repeats, contact support.
 - **"Why can't I see my API key?"** It is stored but never shown again. Leave the field blank to keep it, or type a new one to replace it.
 - **"The needle is moving on its own."** That is Display MODE, the default before setup. Choose another MODE once the device is on WiFi.
 - **"Can I update the firmware before setting up WiFi?"** No. Use WiFi or USB.
+- **"The needle isn't moving in API MODE."** Check the reply to your request; it says why. Values must be 0 to 100. After a restart the needle waits for a new value.
+- **"My automation gets error 401."** The token is wrong or missing, or it was replaced with **New Token**. Copy the current one from the MODE page.
+- **"My automation gets error 409."** IDX isn't in API MODE. Choose API under MODE.
 
 ---
 
@@ -316,6 +407,23 @@ IDX is built on an open architecture.
 | Stepper Motor | Coil B (2) | GPIO 07      |
 | RGB LEDs      | Data       | GPIO 08      |
 | Button        | Reset      | GPIO 09      |
+
+### API REFERENCE
+
+All requests need the header `Authorization: Bearer <token>`, using the token from API MODE (section 06).
+
+| Request               | Body                                      | Works in   |
+| :-------------------- | :---------------------------------------- | :--------- |
+| `POST /api/value`     | `value=42.5`, or JSON `{"value": 42.5}`   | API MODE   |
+| `GET /api/value`      | —                                         | Every MODE |
+
+`GET` returns `{"value": 42.5, "mode": "api"}`, so an automation can read what any MODE is showing. `value` is `null` just after a restart or a MODE change, before the first reading.
+
+| Status | Meaning                                              |
+| :----- | :--------------------------------------------------- |
+| 400    | Not a number, or outside 0–100                       |
+| 401    | Wrong or missing token                               |
+| 409    | IDX is not in API MODE (`POST` only)                 |
 
 ### ESPHOME
 
