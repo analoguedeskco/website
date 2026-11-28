@@ -1,6 +1,6 @@
-# IDX-3.1 / User Manual
+# IDX-3 / User Manual
 
-**Model:** IDX-3.1  
+**Model:** IDX-3  
 **Serial Number:** IDX-3-1xx  
 **Firmware:** 6.4  
 **Date:** 2026-11-25

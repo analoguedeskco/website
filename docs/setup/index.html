@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <style>
-        .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 50px; }
+        .device-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 50px; }
         .device-grid .product-link { margin-top: 0; }
         .device-grid .product-link img { aspect-ratio: 1 / 1; object-fit: cover; }
         @media (max-width: 480px) { .device-grid { grid-template-columns: 1fr; } }
@@ -23,6 +23,7 @@
     <p class="subtitle">Select your device</p>
 
     <div class="device-grid">
+        <!-- Hidden: IDX-2 and IDX-3 setup (pages still built)
         <div class="product-link">
             <a href="idx-2.html">
                 <img src="../images/nordic.png" alt="IDX-2">
@@ -35,17 +36,18 @@
                 <span>IDX-3</span>
             </a>
         </div>
+        -->
         <div class="product-link">
             <a href="idx-3.1.html">
-                <img src="../images/IDX-3%20Sanctuary%20Front%20Scale.jpg" alt="IDX-3.1">
-                <span>IDX-3.1</span>
+                <img src="../images/IDX-3%20Sanctuary%20Front%20Scale.jpg" alt="IDX-3">
+                <span>IDX-3</span>
             </a>
         </div>
     </div>
 
     
     <p class="subtitle">Alternatively:</p>
-    <a href="../manual/IDX-2_User_Manual.html#esphome" class="btn">ESPHome</a>
+    <a href="../manual/IDX-3.1_User_Manual.html#esphome" class="btn">ESPHome</a>
 
     <div class="footer">
         <a href="../index.html" class="footer-link">Home</a>
